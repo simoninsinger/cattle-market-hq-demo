@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    background: #0f1419;
+    color: #e8f0e8;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: #0f1419;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  ::selection { background: rgba(171, 255, 2, 0.25); }
+  * { -webkit-tap-highlight-color: transparent; }
+  input, select, textarea { background: transparent; color: inherit; font: inherit; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+}
+
+@layer components {
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+  .section { padding-block: clamp(40px, 6vh, 80px); border-bottom: 1px solid rgba(255,255,255,0.04); }
+
+  .label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    color: #abff02;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+  .h-display {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+    line-height: 1.15;
+  }
+  .h-display .accent { color: #abff02; }
+  .desc { font-size: 14px; color: rgba(232,240,232,0.55); max-width: 560px; }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(171,255,2,0.10);
+    border-radius: 14px;
+  }
+  .card-soft {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(171,255,2,0.10);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    color: rgba(232,240,232,0.65);
+    letter-spacing: 0.04em;
+  }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; font-weight: 600; font-size: 14px; border-radius: 10px; transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms ease; cursor: pointer; }
+  .btn-primary { background: #abff02; color: #031212; border: 1px solid #abff02; }
+  .btn-primary:hover { background: #c3ff45; transform: translateY(-1px); }
+  .btn-ghost { background: rgba(255,255,255,0.04); border: 1px solid rgba(171,255,2,0.15); color: #e8f0e8; }
+  .btn-ghost:hover { border-color: rgba(171,255,2,0.40); }
+
+  .num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  .bar-track { height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,0.04); }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, rgba(171,255,2,0.3), rgba(171,255,2,0.70)); border-right: 2px solid #abff02; transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+  .scan-overlay {
+    background-image:
+      linear-gradient(rgba(171,255,2,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(171,255,2,0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hairline { border-top: 1px solid rgba(255,255,255,0.06); }
+  .hairline-b { border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+  .link-lime { color: #abff02; border-bottom: 1px solid rgba(171,255,2,0.35); transition: border-color 150ms ease; }
+  .link-lime:hover { border-color: #abff02; }
+
+  /* "Photo" treatment — we don't ship images in the demo; instead, synthetic portraits built with layered gradients so every card has a consistent feel */
+  .breed-img {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 80% at 80% 20%, rgba(171,255,2,0.10), transparent 55%),
+      radial-gradient(80% 60% at 15% 90%, rgba(255,255,255,0.04), transparent 60%),
+      linear-gradient(155deg, #171d24 0%, #0d1317 70%);
+  }
+  .breed-img::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        -12deg,
+        rgba(255,255,255,0.02) 0px,
+        rgba(255,255,255,0.02) 2px,
+        transparent 2px,
+        transparent 9px
+      );
+    opacity: 0.5;
+  }
+}
+
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .text-balance { text-wrap: balance; }
+}
